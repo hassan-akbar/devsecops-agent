@@ -1,0 +1,43 @@
+# DevSecOps & CI/CD Best Practices & Reference
+
+## Tools & Concepts
+- SAST tools: Semgrep, Bandit, CodeQL, SonarQube
+- SCA / dependency scanning: Snyk, Trivy, Dependabot, OWASP Dependency-Check
+- Secret scanning: GitLeaks, AWS Secrets Detector, TruffleHog
+- Pipeline as code: GitHub Actions, GitLab CI, Jenkinsfile, Azure Pipelines YAML
+- Infrastructure as code (IaC) security: Checkov, KICS, Terraform Sentinel
+- Container image scanning: Clair, Trivy, Anchore
+- Security gates, quality thresholds, test coverage thresholds > X%  
+- Least-privilege for CI runners; short-lived tokens; OIDC auth  
+- Treat pipeline code like application code: require PRs, reviews, linter checks  
+
+## Sample GitHub Actions / Workflow snippet
+
+```yaml
+name: CI
+on:
+  pull_request:
+    branches: [ main ]
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run Semgrep SAST
+        run: semgrep --config=p/ci . --json > semgrep_report.json
+      - name: Fail on issues
+        run: |
+          if grep -q '"check_id"' semgrep_report.json; then
+            echo "Vulnerabilities found"
+            exit 1
+          fi
+  test:
+    runs-on: ubuntu-latest
+    needs: security
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: pytest --maxfail=1 --disable-warnings -q
