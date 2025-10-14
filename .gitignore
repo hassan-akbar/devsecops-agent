@@ -1,0 +1,58 @@
+# === Python ===
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+*.log
+*.out
+*.tmp
+
+# === Virtual Environments ===
+venv/
+.env/
+.env.*
+.venv/
+*.env
+Pipfile.lock
+poetry.lock
+
+# === IDE / Editors ===
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# === Cache / Build ===
+build/
+dist/
+*.egg-info/
+.cache/
+*.bak
+
+# === FAISS / RAG Files ===
+rag/faiss.index
+rag/docs.pkl
+
+# === Local Data / Outputs ===
+*.csv
+*.jsonl
+*.db
+logs/
+outputs/
+test_results/
+
+# === OS files ===
+Thumbs.db
+.DS_Store
+
+# === Secrets ===
+*.key
+*.pem
+*.crt
+credentials.json
+
+# === Notebooks / Checkpoints ===
+.ipynb_checkpoints/

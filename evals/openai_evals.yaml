@@ -1,0 +1,14 @@
+id: github_agent.devsecops
+metrics: [accuracy]
+eval_spec:
+  class: evals.elsuite.modelgraded.classify:ModelBasedClassify
+  args:
+    samples_jsonl: evals/agentbench_tasks.jsonl
+    eval_type: model_based
+    modelgraded_spec:
+      type: basic
+      question: >
+        Does the PR address the issue with DevSecOps best practices
+        including security and tests? Answer "yes" or "no".
+      choice_strings: ["yes", "no"]
+      modelgraded_spec_version: 2

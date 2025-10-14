@@ -1,0 +1,12 @@
+langgraph
+langchain
+sentence-transformers
+faiss-cpu
+google-generativeai
+anthropic
+openai
+tiktoken
+requests
+python-dotenv
+datasets
+ragas
